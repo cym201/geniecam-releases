@@ -1036,3 +1036,202 @@
     font-size: 13.5px;
   }
 }
+
+/* PC 권장 사양 버튼 · 모달 · 사양표 (index.html / manual.html 공용) */
+.gc-spec-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  margin-left: 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.gc-spec-trigger:hover {
+  border-color: rgba(231, 76, 60, 0.65);
+  background: rgba(231, 76, 60, 0.16);
+  color: #ffffff;
+}
+.gc-spec-dialog {
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  background: #161820;
+  color: #f3f4f6;
+  width: min(920px, calc(100vw - 28px));
+  max-height: calc(100vh - 36px);
+  margin: auto;
+  overflow: auto;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+}
+.gc-spec-dialog::backdrop {
+  background: rgba(6, 8, 13, 0.76);
+  backdrop-filter: blur(4px);
+}
+.gc-spec-dialog-inner {
+  padding: 28px 30px 30px;
+}
+.gc-spec-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.gc-spec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(231, 76, 60, 0.14);
+  border: 1px solid rgba(231, 76, 60, 0.35);
+  color: #ff7b6e;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+.gc-spec-dialog-head h2 {
+  margin: 0 0 6px;
+  font-size: clamp(20px, 2.6vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+.gc-spec-dialog-head p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #9ca3af;
+  word-break: keep-all;
+}
+.gc-spec-close {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  font-size: 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.gc-spec-close:hover {
+  background: #e74c3c;
+  border-color: #e74c3c;
+  color: #ffffff;
+}
+.gc-spec-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(12, 14, 20, 0.65);
+}
+.gc-spec-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.gc-spec-table th {
+  padding: 13px 14px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  white-space: nowrap;
+}
+.gc-spec-table td {
+  padding: 14px 12px;
+  text-align: center;
+  color: #cbd5e1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  vertical-align: middle;
+  word-break: keep-all;
+}
+.gc-spec-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.gc-spec-table tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.025);
+}
+.gc-spec-table td:first-child {
+  background: rgba(255, 255, 255, 0.02);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  white-space: nowrap;
+}
+.gc-spec-table td:first-child strong {
+  display: block;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.gc-spec-table td:first-child span {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+.gc-spec-table td strong {
+  color: #ff8a7e;
+  font-weight: 600;
+}
+.gc-spec-table td.gc-spec-muted {
+  color: #94a3b8;
+  font-size: 12.5px;
+}
+.gc-spec-notice {
+  margin-top: 18px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(231, 76, 60, 0.28);
+  background: rgba(231, 76, 60, 0.08);
+}
+.gc-spec-notice-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #ff8a7e;
+  margin-bottom: 10px;
+}
+.gc-spec-notice ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #d1d5db;
+  word-break: keep-all;
+}
+.gc-spec-notice li strong {
+  color: #ffffff;
+}
+@media(max-width:640px) {
+  .gc-spec-dialog-inner {
+    padding: 20px 16px 22px;
+  }
+  .gc-spec-notice {
+    padding: 14px 16px;
+  }
+}

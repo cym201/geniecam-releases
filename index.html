@@ -825,7 +825,7 @@
               <a href="https://github.com/cym201/geniecam-releases/releases/latest" class="btn-cta-secondary" target="_blank" rel="noopener" data-latest-installer="GeniePen-Setup-">
                 <i class="fa-solid fa-pen-nib"></i> 지니펜만 다운로드 (판서 전용)
               </a>
-              <span class="gc-cta-meta"><i class="fa-solid fa-shield-halved"></i> 지니캠 프로에는 지니펜이 함께 들어 있습니다 · Windows 10 / 11 64-bit</span>
+              <span class="gc-cta-meta"><i class="fa-solid fa-shield-halved"></i> 지니캠 프로에는 지니펜이 함께 들어 있습니다 · Windows 10 / 11 64-bit · <button type="button" class="gc-spec-trigger" id="openSpecDialog"><i class="fa-solid fa-microchip"></i> PC 권장 사양 보기</button></span>
             </div>
           </div>
         </div>
@@ -980,6 +980,7 @@
               <li><a href="#features">주요 기능</a></li>
               <li><a href="#studio">라이브 · 지니덱</a></li>
               <li><a href="#faq">자주 묻는 질문</a></li>
+              <li><a href="manual.html#specs">PC 권장 사양</a></li>
               <li><a href="#contact">개발자 문의 · 의견</a></li>
               <li><a href="#privacy">개인정보 처리방침</a></li>
             </ul>
@@ -1031,6 +1032,92 @@
       </div>
     </div>
   </footer>
+  <!-- 지니캠 프로 PC 권장 사양 팝업 모달 -->
+  <dialog id="spec-dialog" class="gc-spec-dialog" aria-labelledby="gc-spec-dialog-title">
+    <div class="gc-spec-dialog-inner">
+      <div class="gc-spec-dialog-head">
+        <div>
+          <span class="gc-spec-badge"><i class="fa-solid fa-microchip"></i> SYSTEM REQUIREMENTS</span>
+          <h2 id="gc-spec-dialog-title">지니캠 프로 PC 권장 사양</h2>
+          <p>녹화 해상도(p·K), 프레임(fps) 및 하드웨어 인코더 사용 여부에 따라 PC 성능 요구사항이 달라집니다.</p>
+        </div>
+        <button type="button" class="gc-spec-close" id="closeSpecDialog" aria-label="권장 사양 창 닫기">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="gc-spec-table-wrap">
+        <table class="gc-spec-table">
+          <thead>
+            <tr>
+              <th>녹화 방식</th>
+              <th>최소 사양</th>
+              <th>권장 사양</th>
+              <th>여유 사양 (AI 캠 · 라이브)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1080p / 30fps</strong><span>표준 강의 · 문서 녹화</span></td>
+              <td>Intel i3 10세대 / Ryzen 3 4100<br />RAM 8GB, SSD(SATA)</td>
+              <td>Intel i5 11세대 / Ryzen 5 5500<br />RAM 16GB, SSD(NVMe 권장)</td>
+              <td>Intel i5 12세대 / Ryzen 5 5600<br />RAM 16GB, HW 인코더 지원</td>
+            </tr>
+            <tr>
+              <td><strong>1080p / 60fps</strong><span>부드러운 모션 · 튜토리얼</span></td>
+              <td>Intel i5 11세대 / Ryzen 5 5500<br />RAM 16GB, SSD</td>
+              <td>Intel i5 12세대 / Ryzen 5 5600<br />RAM 16GB, NVMe, HW 인코더</td>
+              <td>Intel i7 12세대 / Ryzen 7 5700X<br />RAM 32GB, RTX 3060급 이상</td>
+            </tr>
+            <tr>
+              <td><strong>1440p / 60fps</strong><span>고해상도 · 고프레임 녹화</span></td>
+              <td>Intel i5 12세대 / Ryzen 5 5600<br />RAM 16GB, NVMe, HW 인코더</td>
+              <td>Intel i7 12세대 / Ryzen 7 5700X<br />RAM 32GB, NVMe, RTX 2060급+</td>
+              <td>Intel i7 13세대 / Ryzen 7 7700<br />RAM 32GB, RTX 3060 Ti급 이상</td>
+            </tr>
+            <tr>
+              <td><strong>4K / 30fps</strong><span>초고화질 화면 녹화</span></td>
+              <td>Intel i7 12세대 / Ryzen 7 5700X<br />RAM 16GB, NVMe, HW 인코더</td>
+              <td>Intel i7 13세대 / Ryzen 7 7700<br />RAM 32GB, NVMe, RTX 3060급+</td>
+              <td>Intel i9 13세대 / Ryzen 9 7900<br />RAM 32~64GB, RTX 4060급 이상</td>
+            </tr>
+            <tr>
+              <td><strong>4K / 60fps</strong><span>최고화질 · GPU 가속 필수</span></td>
+              <td class="gc-spec-muted">GPU 하드웨어 가속 미지원 시<br />권장하지 않습니다.</td>
+              <td>Intel i7 13세대 / Ryzen 7 7700<br />RAM 32GB, NVMe,<br /><strong>NVENC · QSV · AMF 필수</strong></td>
+              <td>Intel i9 14세대 / Ryzen 9 7950X<br />RAM 64GB, RTX 4070급 이상</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="gc-spec-notice">
+        <div class="gc-spec-notice-title"><i class="fa-solid fa-circle-exclamation"></i> 녹화 · 라이브 시 유의사항</div>
+        <ul>
+          <li><strong>지원 OS:</strong> Windows 10 / 11 (64-bit) 환경에 최적화되어 있습니다.</li>
+          <li><strong>하드웨어 가속 권장:</strong> NVIDIA NVENC, Intel QSV, AMD AMF GPU 인코딩을 활성화하면 CPU 부담 없이 고해상도·고프레임 녹화가 가능합니다.</li>
+          <li><strong>AI 캠·라이브 병행:</strong> 웹캠 AI 배경 제거, 캐릭터 아바타 합성, RTMP 라이브 송출을 함께 쓸 경우 한 단계 높은 사양을 권장합니다.</li>
+          <li><strong>끊김 발생 시:</strong> 다른 고부하 프로그램을 닫거나 해상도·프레임을 <strong>1080p / 30fps</strong>로 낮춰 사용해 보세요.</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const dialog = document.getElementById('spec-dialog');
+      const openBtn = document.getElementById('openSpecDialog');
+      const closeBtn = document.getElementById('closeSpecDialog');
+      if (dialog && openBtn && closeBtn) {
+        openBtn.addEventListener('click', () => dialog.showModal());
+        closeBtn.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', (e) => {
+          if (e.target === dialog) dialog.close();
+        });
+      }
+    })();
+  </script>
+
   <script>
     (() => {
       const form = document.getElementById('gcContactForm');
