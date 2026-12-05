@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cym201.github.io/geniecam-releases/sitemap.xml
