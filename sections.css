@@ -759,3 +759,167 @@
   width: 46%;
   z-index: 12;
 }
+
+/* 개발자 문의 · 의견 보내기 섹션 */
+.gc-contact {
+  padding: 10px 0 72px;
+}
+.gc-contact-card {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 36px 40px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(30, 31, 37, 0.92), rgba(22, 23, 28, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+}
+.gc-contact-head {
+  margin-bottom: 24px;
+}
+.gc-contact-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #f87171;
+  background: rgba(231, 76, 60, 0.12);
+  border: 1px solid rgba(231, 76, 60, 0.28);
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+.gc-contact-title {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+.gc-contact-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #9ca3af;
+  word-break: keep-all;
+}
+.gc-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.gc-contact-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.gc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.gc-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #d1d5db;
+}
+.gc-field label span {
+  font-weight: 400;
+  color: #6b7280;
+  font-size: 12px;
+  margin-left: 4px;
+}
+.gc-field input,
+.gc-field select,
+.gc-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(14, 15, 19, 0.85);
+  color: #f3f4f6;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.gc-field select {
+  cursor: pointer;
+}
+.gc-field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+.gc-field input::placeholder,
+.gc-field textarea::placeholder {
+  color: #6b7280;
+}
+.gc-field input:focus,
+.gc-field select:focus,
+.gc-field textarea:focus {
+  outline: none;
+  border-color: rgba(231, 76, 60, 0.75);
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.16);
+}
+.gc-contact-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 4px;
+}
+.gc-contact-status {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #9ca3af;
+  min-height: 20px;
+}
+.gc-contact-status.is-ok {
+  color: #4ade80;
+}
+.gc-contact-status.is-err {
+  color: #f87171;
+}
+.gc-contact-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  background: #e74c3c;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+}
+.gc-contact-submit:hover:not(:disabled) {
+  background: #f05a4b;
+  transform: translateY(-1px);
+}
+.gc-contact-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+@media(max-width:640px) {
+  .gc-contact-card {
+    padding: 26px 20px;
+    border-radius: 16px;
+  }
+  .gc-contact-row {
+    grid-template-columns: 1fr;
+  }
+  .gc-contact-foot {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .gc-contact-submit {
+    width: 100%;
+  }
+}

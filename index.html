@@ -194,6 +194,7 @@
         <li><a href="#features">주요 기능</a></li>
         <li><a href="#studio">라이브 · 지니덱</a></li>
         <li><a href="manual.html" class="nav-highlight"><i class="fa-solid fa-book-open"></i> 상세 사용법</a></li>
+        <li><a href="#contact">문의 · 의견</a></li>
       </ul>
       <a href="https://apps.microsoft.com/detail/9NFB6V146PTC?hl=ko-kr&amp;gl=KR" class="btn btn-primary btn-sm" target="_blank" rel="noopener">
         <i class="fa-solid fa-download"></i> 무료 다운로드
@@ -718,6 +719,55 @@
         </div>
       </div>
     </section>
+
+    <!-- 개발자 문의 · 의견 보내기 -->
+    <section class="gc-contact" id="contact" aria-labelledby="gc-contact-title">
+      <div class="gs-wrap">
+        <div class="gc-contact-card">
+          <div class="gc-contact-head">
+            <span class="gc-contact-tag"><i class="fa-solid fa-paper-plane"></i> CONTACT &amp; FEEDBACK</span>
+            <h2 class="gc-contact-title" id="gc-contact-title">개발자에게 의견 · 버그 제보 보내기</h2>
+            <p class="gc-contact-desc">
+              사용 중 불편한 점, 오류 제보, 추가되었으면 하는 기능을 편하게 남겨 주세요. 별도 로그인 없이 개발자에게 바로 전달됩니다.
+            </p>
+          </div>
+          <form class="gc-contact-form" id="gcContactForm" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="740428bf-b77f-4679-9638-6451de856235" />
+            <input type="hidden" name="from_name" value="지니캠 프로 홈페이지" />
+            <input type="hidden" name="subject" id="gcContactSubject" value="[지니캠 프로 문의] 버그 제보" />
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display: none;" aria-hidden="true" />
+
+            <div class="gc-contact-row">
+              <div class="gc-field">
+                <label for="gcContactType">문의 유형</label>
+                <select id="gcContactType" name="문의유형">
+                  <option value="버그 제보">버그 제보 / 오류</option>
+                  <option value="기능 건의">기능 건의 / 개선 아이디어</option>
+                  <option value="사용 문의">사용 방법 문의</option>
+                  <option value="기타 의견">기타 의견 / 응원 메시지</option>
+                </select>
+              </div>
+              <div class="gc-field">
+                <label for="gcContactEmail">회신받을 이메일 <span>(선택)</span></label>
+                <input type="email" id="gcContactEmail" name="email" placeholder="답변이 필요할 때만 입력해 주세요" autocomplete="email" />
+              </div>
+            </div>
+
+            <div class="gc-field">
+              <label for="gcContactMessage">내용</label>
+              <textarea id="gcContactMessage" name="message" required placeholder="겪으신 상황이나 원하시는 기능을 자유롭게 적어 주세요."></textarea>
+            </div>
+
+            <div class="gc-contact-foot">
+              <div class="gc-contact-status" id="gcContactStatus" role="status" aria-live="polite"></div>
+              <button type="submit" class="gc-contact-submit" id="gcContactSubmit">
+                <i class="fa-solid fa-paper-plane"></i> 의견 보내기
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- 세련된 모던 다크 푸터 -->
@@ -744,6 +794,7 @@
               <li><a href="manual.html">종합 사용 설명서</a></li>
               <li><a href="#features">주요 기능</a></li>
               <li><a href="#studio">라이브 · 지니덱</a></li>
+              <li><a href="#contact">개발자 문의 · 의견</a></li>
               <li><a href="#privacy">개인정보 처리방침</a></li>
             </ul>
           </div>
@@ -794,5 +845,52 @@
       </div>
     </div>
   </footer>
+  <script>
+    (() => {
+      const form = document.getElementById('gcContactForm');
+      if (!form) return;
+      const typeEl = document.getElementById('gcContactType');
+      const subjectEl = document.getElementById('gcContactSubject');
+      const statusEl = document.getElementById('gcContactStatus');
+      const submitBtn = document.getElementById('gcContactSubmit');
+
+      const syncSubject = () => {
+        subjectEl.value = `[지니캠 프로 문의] ${typeEl.value}`;
+      };
+      typeEl.addEventListener('change', syncSubject);
+      syncSubject();
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        syncSubject();
+        submitBtn.disabled = true;
+        statusEl.className = 'gc-contact-status';
+        statusEl.textContent = '전송 중입니다…';
+        try {
+          const fd = new FormData(form);
+          if (!String(fd.get('email') || '').trim()) fd.delete('email');
+          const res = await fetch(form.action, {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: fd,
+          });
+          const data = await res.json();
+          if (res.ok && data.success) {
+            form.reset();
+            syncSubject();
+            statusEl.className = 'gc-contact-status is-ok';
+            statusEl.textContent = '소중한 의견이 개발자에게 전달되었습니다. 감사합니다!';
+          } else {
+            throw new Error(data.message || '전송에 실패했습니다.');
+          }
+        } catch (err) {
+          statusEl.className = 'gc-contact-status is-err';
+          statusEl.textContent = '전송하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
