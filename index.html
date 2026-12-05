@@ -76,7 +76,7 @@
             "name": "윈도우 PC 화면 녹화와 화면 캡처를 4K 60fps 고화질로 끊김 없이 할 수 있나요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "네. NVIDIA NVENC, Intel QSV, AMD AMF 등 GPU 하드웨어 가속 인코딩을 지원하여 CPU 부담을 줄이면서 최대 4K 60fps 고화질 화면 녹화가 가능합니다. 전체 화면, 16:9·9:16 비율 프리셋, 특정 프로그램 창에 딱 붙는 창 고정(Window Lock) 녹화와 고화질 화면 캡처를 모두 지원합니다."
+              "text": "네. NVIDIA NVENC, Intel QSV, AMD AMF 등 GPU 하드웨어 가속 인코딩을 지원하여 CPU 부담을 줄이면서 최대 4K 60fps 고화질 화면 녹화가 가능합니다. 단, 해상도와 프레임에 따라 PC 성능 요구사항이 달라집니다. 일반 1080p 녹화는 Intel i5 / Ryzen 5·RAM 16GB·SSD 이상, 4K 60fps 녹화는 GPU 하드웨어 인코더와 Intel i7 / Ryzen 7·RAM 32GB·NVMe SSD 이상을 권장합니다. 전체 화면, 16:9·9:16 비율 프리셋, 특정 프로그램 창에 딱 붙는 창 고정(Window Lock) 녹화와 고화질 화면 캡처를 모두 지원합니다."
             }
           },
           {
@@ -858,7 +858,11 @@
               <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
             </summary>
             <div class="gc-faq-a">
-              네. <strong>NVIDIA NVENC, Intel QSV, AMD AMF</strong> 등 GPU 하드웨어 가속 인코딩을 지원하여 CPU 부담을 줄이면서 최대 <strong>4K 60fps</strong> 고화질 화면 녹화가 가능합니다. 전체 화면, 16:9·9:16 비율 프리셋, 특정 프로그램 창에 딱 붙는 <strong>창 고정(Window Lock)</strong> 녹화와 고화질 화면 캡처를 모두 지원합니다.
+              네. <strong>NVIDIA NVENC, Intel QSV, AMD AMF</strong> 등 GPU 하드웨어 가속 인코딩을 지원하여 CPU 부담을 줄이면서 최대 <strong>4K 60fps</strong> 고화질 화면 녹화가 가능합니다. 다만 해상도와 프레임에 따라 권장 PC 사양이 달라집니다.<br />
+              • <strong>1080p 표준 녹화:</strong> Intel i5 / Ryzen 5, RAM 16GB, SSD 이상 권장<br />
+              • <strong>4K 60fps 고화질 녹화:</strong> GPU 하드웨어 인코더(NVENC·QSV·AMF) + Intel i7 / Ryzen 7, RAM 32GB, NVMe SSD 이상 권장<br />
+              전체 화면, 16:9·9:16 비율 프리셋, 특정 프로그램 창에 딱 붙는 <strong>창 고정(Window Lock)</strong> 녹화와 고화질 화면 캡처를 모두 지원합니다.
+              <button type="button" class="gc-spec-trigger" data-open-spec-dialog style="margin-left: 6px;"><i class="fa-solid fa-microchip"></i> 상세 PC 권장 사양 보기</button>
             </div>
           </details>
 
@@ -1106,10 +1110,10 @@
   <script>
     (() => {
       const dialog = document.getElementById('spec-dialog');
-      const openBtn = document.getElementById('openSpecDialog');
+      const openBtns = document.querySelectorAll('#openSpecDialog, [data-open-spec-dialog]');
       const closeBtn = document.getElementById('closeSpecDialog');
-      if (dialog && openBtn && closeBtn) {
-        openBtn.addEventListener('click', () => dialog.showModal());
+      if (dialog && closeBtn) {
+        openBtns.forEach((btn) => btn.addEventListener('click', () => dialog.showModal()));
         closeBtn.addEventListener('click', () => dialog.close());
         dialog.addEventListener('click', (e) => {
           if (e.target === dialog) dialog.close();
